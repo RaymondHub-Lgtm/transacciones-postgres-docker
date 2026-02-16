@@ -1,0 +1,38 @@
+CREATE TABLE clientes (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(50),
+    apellido VARCHAR(50),
+    correo VARCHAR(100) UNIQUE
+);
+
+CREATE TABLE cuentas (
+    id SERIAL PRIMARY KEY,
+    cliente_id INTEGER REFERENCES clientes(id),
+    saldo NUMERIC(10,2) CHECK (saldo >= 0)
+);
+
+
+
+INSERT INTO clientes (nombre, apellido, correo)
+VALUES
+('Carlos', 'Ramirez', 'carlos@email.com'),
+('Ana', 'Torres', 'ana@mail.com');
+
+INSERT INTO cuentas (cliente_id, saldo)
+VALUES
+(1, 1500.00),
+(2, 800.00);
+
+
+
+BEGIN;
+
+UPDATE cuentas 
+SET saldo = saldo - 300
+WHERE cliente_id = 1;
+
+UPDATE cuentas 
+SET saldo = saldo + 300
+WHERE cliente_id = 2;
+
+COMMIT;
